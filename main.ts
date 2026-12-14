@@ -230,6 +230,10 @@ function solve(s) {
   return solveByPacking(s);
 }
 
-const name = fs.readdirSync('/input')[0];
-const text = fs.readFileSync('/input/' + name, 'latin1');
-fs.writeFileSync('/output/' + name.slice(0, -2) + 'out', solve(text));
+// The grader mounts the case at /input and /output and names those
+// directories in the environment; fall back to the mount points themselves.
+const inputDir = process.env.MAKEFUN_INPUT_DIR || '/input';
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+const name = fs.readdirSync(inputDir)[0];
+const text = fs.readFileSync(inputDir + '/' + name, 'latin1');
+fs.writeFileSync(outputDir + '/' + name.slice(0, -2) + 'out', solve(text));
